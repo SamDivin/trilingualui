@@ -15,3 +15,20 @@ Language changes the shape of an interface. Longer French labels, Kinyarwanda fi
 
 ## What makes it interesting
 
+- **Typed translation contracts.** EN/RW/FR dictionaries share a TypeScript-enforced shape; route validation accepts only supported locale slugs.
+- **Real locale routes.** Next.js statically generates `/en/`, `/rw/` and `/fr/`; language changes preserve the current section in the URL.
+- **Measured 360px layouts.** Nine language × section checks assert document width and heading/text-range bounds—not just screenshot existence.
+- **Cross-runtime formatting.** A real Node/Chromium ICU mismatch led to an explicit Kinyarwanda date/currency fallback rather than a suppressed hydration warning.
+- **Quiet, accessible interaction.** Fluid typography, keyboard focus, skip navigation, local assets and browser-local planning state.
+
+```mermaid
+flowchart LR
+  A[Validated locale route] --> B[Typed dictionary]
+  B --> C[Static Next.js page]
+  C --> D[Section-preserving navigation]
+  C --> E[Deterministic date / RWF formatting]
+  C --> F[Browser-local planning preference]
+```
+
+## Verified results
+
