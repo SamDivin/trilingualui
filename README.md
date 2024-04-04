@@ -32,3 +32,20 @@ flowchart LR
 
 ## Verified results
 
+| Evidence | Result |
+|---|---|
+| Dictionary / locale / formatting unit cases | **5 passed** |
+| 360px locale × section checks | **9 passed** |
+| Quarter-wide browser workflows | **22 passed; zero JavaScript/CSP errors** |
+| Build | **Next.js production export + TypeScript check passed** |
+
+The 22 browser workflows cover the full quarter, not 22 TriLingualUI-only tests. [Evidence and test scope](docs/TEST_EVIDENCE.md).
+
+## Run locally
+
+```sh
+npm ci
+npm run build
+npm start
+# http://localhost:4028/apps/trilingualui/
+```
