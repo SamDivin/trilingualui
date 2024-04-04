@@ -49,3 +49,21 @@ npm run build
 npm start
 # http://localhost:4028/apps/trilingualui/
 ```
+
+No database, credentials or third-party translation service is required. `npm test` runs the pure dictionary/formatting suite. The contribution planner stores a preference in your browser; it does not submit a financial transaction.
+
+## A compatibility decision worth documenting
+
+Node supported `rw-RW`; the tested Chromium build did not. Relying on the same Intl call in both runtimes silently produced different output and a hydration mismatch. Kinyarwanda now uses explicit month names and consistent RWF grouping with Kigali calendar/timezone parts. English and French use Intl directly. [Architecture](docs/ARCHITECTURE.md).
+
+## Scope
+
+This is an interface engineering project with illustrative records—not a savings ledger or payment service. Translation copy has not received independent linguistic/legal review. Automated layout checks are not WCAG certification or a physical-device browser matrix.
+
+---
+
+## Project context
+
+Part of my systems-engineering portfolio, built around the Engineering Progression curriculum. The 2024-04 label is a retrospective curriculum position, not a claim of contemporaneous development. [History provenance](docs/HISTORY_PROVENANCE.md).
+
+**Repository status:** verified local implementation; planned public repository under personal account `SamDivin`. Remote publication is pending authentication. No CI success badge, user adoption, production uptime or external-provider certification is claimed. Deployment gates and unexecuted checks are documented in the linked operations guide.
