@@ -250,3 +250,88 @@ export default function Workspace({ locale }: { locale: Locale }) {
                       "/" +
                       l +
                       "/" +
+                      (section
+                        ? "?section=" +
+                          (section === 1 ? "activity" : "accessibility")
+                        : "")
+                    }
+                    lang={l}
+                    className={
+                      "language-tile " + (l === locale ? "active" : "")
+                    }
+                  >
+                    <span>{l.toUpperCase()}</span>
+                    <b>{languageNames[l]}</b>
+                    <span>↗</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </div>
+          <aside>
+            <section className="card">
+              <span className="eyebrow">{d.action}</span>
+              <h2>{d.actionTitle}</h2>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  try {
+                    localStorage.setItem("twese.local-plan", amount);
+                    setSaved(true);
+                  } catch {
+                    setSaved(false);
+                  }
+                }}
+              >
+                <label htmlFor="plan">{d.monthly}</label>
+                <select
+                  id="plan"
+                  value={amount}
+                  onChange={(e) => {
+                    setAmount(e.target.value);
+                    setSaved(false);
+                  }}
+                  aria-label={d.chooseAmount}
+                >
+                  {[5000, 10000, 25000, 50000].map((a) => (
+                    <option key={a} value={a}>
+                      {currency(a, locale)}
+                    </option>
+                  ))}
+                </select>
+                <div className="plan-amount">
+                  <span>RWF</span>
+                  <strong>{currency(Number(amount), locale)}</strong>
+                </div>
+                <button type="submit" className="cta">
+                  {d.save}
+                  <span>↗</span>
+                </button>
+              </form>
+              {saved && (
+                <div role="status" className="save-notice">
+                  <b>{d.saved}</b>
+                  <p>{d.savedDetail}</p>
+                </div>
+              )}
+              <p className="fine">{d.notice}</p>
+            </section>
+            <section className="card warm aside-note">
+              <span className="eyebrow">{d.inclusive}</span>
+              <h2>{d.rule}</h2>
+              <p>{d.accessCopy}</p>
+              <span className="type-sample" aria-hidden="true">
+                Aa<span>↗</span>
+              </span>
+            </section>
+          </aside>
+        </div>
+      </main>
+      <footer>
+        <span>{d.footer}</span>
+        <span>28 / 48 · NEXT.JS + TAILWIND + INTL</span>
+        <span>{d.demo}</span>
+      </footer>
+    </div>
+  );
+}
