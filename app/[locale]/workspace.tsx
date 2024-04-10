@@ -166,3 +166,87 @@ export default function Workspace({ locale }: { locale: Locale }) {
                   </g>
                 ))}
               </svg>
+              <h2>
+                {d.circleTitle[0]}
+                <br />
+                {d.circleTitle[1]}
+              </h2>
+              <p>{d.circleCopy}</p>
+              <div className="dark-rule">
+                EN / RW / FR <span>↗</span>
+              </div>
+              <small>{d.localeNote}</small>
+            </section>
+            <section className="card aside-note">
+              <span className="eyebrow">{d.inclusive}</span>
+              <h2>{d.rule}</h2>
+              <p>{d.localeNote}</p>
+            </section>
+          </aside>
+          <div className="main-stack">
+            {section === 2 ? (
+              <section className="card">
+                <span className="eyebrow">{d.nav[2]}</span>
+                <h2>{d.accessTitle}</h2>
+                <p>{d.accessCopy}</p>
+                <ol className="principles">
+                  {d.accessPoints.map((p, i) => (
+                    <li key={p}>
+                      <span>0{i + 1}</span>
+                      <h3>{p}</h3>
+                    </li>
+                  ))}
+                </ol>
+                <div className="format-example">
+                  <span>{d.numberExample}</span>
+                  <strong>{currency(1234567, locale)}</strong>
+                  <span>{d.dateExample}</span>
+                  <strong>{date("2024-04-20T10:00:00Z", locale)}</strong>
+                </div>
+                <button className="text-button" onClick={() => navigate(0)}>
+                  {d.close} ↗
+                </button>
+              </section>
+            ) : (
+              <section className="card">
+                <div className="card-head">
+                  <div>
+                    <span className="eyebrow">{d.activity}</span>
+                    <h2>{d.activityTitle}</h2>
+                  </div>
+                  <span className="roundel">↙</span>
+                </div>
+                <div className="activity-list">
+                  {(section === 1 ? records : records.slice(0, 2)).map((r) => (
+                    <article className="movement" key={r.id}>
+                      <span className={"movement-icon " + r.kind}>
+                        {r.kind === "contribution" ? "+" : "↗"}
+                      </span>
+                      <div>
+                        <h3>{d[r.kind]}</h3>
+                        <time dateTime={r.date}>{date(r.date, locale)}</time>
+                      </div>
+                      <div className="movement-value">
+                        <strong>{currency(r.amount, locale)}</strong>
+                        <span className={"pill " + r.status}>
+                          {d[r.status]}
+                        </span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                <p className="fine">{d.notice}</p>
+              </section>
+            )}
+            <section className="language-note">
+              <span className="eyebrow">{d.settingsTitle}</span>
+              <h2>{d.accessTitle}</h2>
+              <p>{d.settingsCopy}</p>
+              <div className="flex flex-wrap gap-2 mt-5">
+                {locales.map((l) => (
+                  <Link
+                    key={l}
+                    href={
+                      "/" +
+                      l +
+                      "/" +
