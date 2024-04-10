@@ -82,3 +82,87 @@ export default function Workspace({ locale }: { locale: Locale }) {
               aria-label={languageNames[l]}
               aria-current={l === locale ? "true" : undefined}
               className={l === locale ? "selected" : ""}
+            >
+              {l.toUpperCase()}
+            </Link>
+          ))}
+        </div>
+      </header>
+      <main id="main">
+        <section className="hero">
+          <div>
+            <span className="eyebrow">{d.eyebrow}</span>
+            <h1>
+              {d.title[0]}
+              <br />
+              <em>{d.title[1]}</em>
+            </h1>
+          </div>
+          <div className="hero-copy">
+            <span className="pill">● {d.status}</span>
+            <p>{d.intro}</p>
+            <small>{d.welcome}</small>
+          </div>
+        </section>
+        <section className="stats" aria-label={d.summary}>
+          <article className="stat">
+            <span className="eyebrow">{d.balance}</span>
+            <strong>{currency(145000, locale)}</strong>
+            <small>{d.balanceHint}</small>
+          </article>
+          <article className="stat">
+            <span className="eyebrow">{d.goal}</span>
+            <strong>{currency(300000, locale)}</strong>
+            <small>{d.goalHint}</small>
+          </article>
+          <article className="stat">
+            <span className="eyebrow">{d.next}</span>
+            <strong className="date-stat">
+              {date("2024-04-20T10:00:00Z", locale)}
+            </strong>
+            <small>{d.nextHint}</small>
+          </article>
+        </section>
+        <div className="workspace">
+          <aside>
+            <section className="together">
+              <span className="eyebrow">{d.circle}</span>
+              <svg viewBox="0 0 220 175" aria-hidden="true">
+                <circle
+                  cx="110"
+                  cy="83"
+                  r="58"
+                  fill="none"
+                  stroke="#e8e5bd55"
+                  strokeDasharray="3 5"
+                />
+                <path
+                  d="M52 89Q110 10 168 89M52 89q58 79 116 0"
+                  stroke="#e7e4b5"
+                  strokeWidth="2"
+                  fill="none"
+                />
+                {[
+                  [110, 25],
+                  [165, 102],
+                  [55, 102],
+                ].map(([x, y], i) => (
+                  <g key={i}>
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r="23"
+                      fill={["#dad9b9", "#c5d3be", "#e7dac0"][i]}
+                    />
+                    <text
+                      x={x}
+                      y={y + 4}
+                      textAnchor="middle"
+                      fontSize="11"
+                      fill="#3d5447"
+                    >
+                      {["RW", "EN", "FR"][i]}
+                    </text>
+                  </g>
+                ))}
+              </svg>
