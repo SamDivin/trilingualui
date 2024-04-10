@@ -1,0 +1,5 @@
+import Link from "next/link";
+export default function Home() {
+  return (
+    <main className="language-entry">
+      <h1>Twese · Together · Ensemble</h1>
