@@ -8,3 +8,7 @@
 - Automated browser checks inspect document width **and heading/text range bounds** at 360px across all three locales and all three sections, with retained PNG evidence. This is not merely a screenshot comparison without assertions.
 
 ## Layers and deployment
+
+Typed dictionaries and formatters live in src/shared/i18n.ts; app/[locale]/page.tsx statically generates validated Locale routes; the client workspace handles local section/plan state. Tailwind v4 is built through PostCSS. The Express static host adds the locale-specific HTML lang and CSP script hashes. Locale-specific text is already in static HTML, not fetched from a third-party translation endpoint. No database, authentication or financial mutation is needed.
+
+This is not an independent production/security/compliance certification. Owner/superuser intervention, compromised credentials, IdP provisioning, backup/retention, operating system/device behavior and physical deployment are outside the executed acceptance boundary.
