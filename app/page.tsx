@@ -3,3 +3,8 @@ export default function Home() {
   return (
     <main className="language-entry">
       <h1>Twese · Together · Ensemble</h1>
+      <p>Hitamo ururimi · Choose a language · Choisissez une langue</p>
+      <nav aria-label="Language">
+        {[
+          ["en", "English"],
+          ["rw", "Ikinyarwanda"],
