@@ -596,3 +596,203 @@ h3 {
   }
   .hero-copy {
     max-width: 260px;
+  }
+}
+@media (max-width: 850px) {
+  .header {
+    flex-wrap: wrap;
+    border-radius: 26px;
+  }
+  .dock {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .dock button {
+    flex: 1;
+  }
+  .hero {
+    display: block;
+    padding-top: 45px;
+  }
+  .hero > div:first-child {
+    max-width: none;
+  }
+  .hero-copy {
+    max-width: none;
+    margin-top: 25px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat:first-child {
+    grid-column: 1/-1;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace > aside:first-child {
+    display: none;
+  }
+  .workspace > aside:last-child {
+    grid-column: auto;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 4rem);
+  }
+}
+@media (max-width: 500px) {
+  .shell {
+    padding: 18px 16px 35px;
+  }
+  .header {
+    padding: 10px;
+    gap: 12px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand b {
+    font-size: 12px;
+  }
+  .brand small {
+    font-size: 8px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .language-picker {
+    padding: 2px;
+  }
+  .language-picker a {
+    font-size: 9px;
+    padding: 7px;
+    min-width: 28px;
+  }
+  .dock button {
+    font-size: 9px;
+    padding: 10px 7px;
+    min-width: 0;
+  }
+  .hero {
+    padding: 45px 3px 22px;
+  }
+  .hero h1 {
+    font-size: clamp(2.45rem, 11.8vw, 2.9rem);
+    letter-spacing: -0.06em;
+  }
+  .eyebrow {
+    font-size: 8px;
+    line-height: 1.9;
+  }
+  .hero-copy p {
+    font-size: 12px;
+  }
+  .pill {
+    font-size: 7px;
+  }
+  .stats {
+    gap: 12px;
+  }
+  .stat {
+    padding: 21px 18px;
+    border-radius: 25px;
+  }
+  .stat strong {
+    font-size: 23px;
+    letter-spacing: -0.7px;
+  }
+  .stat:first-child strong {
+    font-size: 32px;
+  }
+  .stat .date-stat {
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  .stat small {
+    font-size: 9px;
+  }
+  .workspace > aside:last-child {
+    display: block;
+  }
+  .workspace > aside:last-child .aside-note {
+    margin-top: 22px;
+  }
+  .card {
+    padding: 24px 21px;
+    border-radius: 25px;
+  }
+  .card-head {
+    gap: 12px;
+  }
+  .roundel {
+    width: 28px;
+    height: 28px;
+  }
+  .card-head h2 {
+    font-size: 22px;
+  }
+  .movement {
+    gap: 10px;
+    padding: 23px 0;
+    flex-wrap: wrap;
+    align-items: start;
+  }
+  .movement-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+  .movement > div:nth-child(2) {
+    flex: 1;
+  }
+  .movement h3 {
+    font-size: 12px;
+  }
+  .movement-value {
+    margin-left: 40px;
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+  }
+  .movement-value strong {
+    font-size: 18px;
+  }
+  .movement-value .pill {
+    margin: 0;
+  }
+  .language-note {
+    padding: 25px;
+  }
+  .language-note h2 {
+    font-size: 27px;
+  }
+  .language-tile {
+    flex-basis: 100%;
+  }
+  .format-example {
+    padding: 19px;
+  }
+  .format-example strong {
+    font-size: 20px;
+  }
+  .principles h3 {
+    font-size: 14px;
+  }
+  .cta {
+    font-size: 11px;
+  }
+  .plan-amount strong {
+    font-size: 28px;
+  }
+  .fine {
+    font-size: 9px;
+  }
+  footer {
+    gap: 8px;
+  }
+}
