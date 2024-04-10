@@ -13,3 +13,8 @@ export default function Home() {
           <Link href={"/" + code + "/"} key={code}>
             {label} ↗
           </Link>
+        ))}
+      </nav>
+    </main>
+  );
+}
