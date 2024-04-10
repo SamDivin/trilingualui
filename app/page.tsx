@@ -8,3 +8,8 @@ export default function Home() {
         {[
           ["en", "English"],
           ["rw", "Ikinyarwanda"],
+          ["fr", "Français"],
+        ].map(([code, label]) => (
+          <Link href={"/" + code + "/"} key={code}>
+            {label} ↗
+          </Link>
