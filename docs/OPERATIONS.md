@@ -23,3 +23,16 @@ npm run build
 npm start
 # http://localhost:4028/apps/trilingualui/
 ```
+
+The service binds `0.0.0.0` on PORT or 4028. Browser resources and API paths are same-origin/subpath-aware. Rebuild the static export and restart after web changes; CSP hashes are derived from the matching exported HTML.
+
+TriLingualUI is a **static frontend**, not a database service or simulated Nest API. A small Express host serves the Next export, locale-specific CSP hashes and HTML lang attributes. Its root is an explicit language chooser. Direct locale paths remain usable and shareable. The Workbench default is this language chooser.
+
+## Verification
+
+```sh
+npm run typecheck
+npm test
+npm audit --audit-level=moderate
+```
+
