@@ -36,3 +36,16 @@ npm test
 npm audit --audit-level=moderate
 ```
 
+Five dictionary/locale/formatting unit cases pass. The aggregate browser report contains **9 separate 360px locale/section checks**, plus locale navigation/persistence/404 and surrounding workflow verification. There is no PostgreSQL suite for this frontend-only app; do not count a second database execution of its pure tests.
+
+Aggregate: **36 backend-specific case executions + 5 pure i18n cases = 41 automated executions**; three production builds; **22 browser checks**, zero JS/CSP errors; **31 HTTP routes**, **4 LRU/socket regressions**. See the aggregate handover for source logs and exact boundaries.
+
+[Architecture](ARCHITECTURE.md) · [Executed evidence](TEST_EVIDENCE.md) · [Advisory snapshot](DEPENDENCY_AUDIT.json) · [History provenance](HISTORY_PROVENANCE.md)
+
+## Boundaries and deployment
+
+Translations are supplied implementation content, not a professional linguistic/legal review. Kinyarwanda locale behavior includes an explicit fallback because browser ICU coverage varies. No RTL locale, screen-reader certification, physical-device browser matrix or WCAG conformance audit is claimed. Records are illustrative and fixed; the local plan is a browser preference, not a contribution or receipt.
+
+Docker/Compose and env examples are supplied, **containers not executed**. Build `web-export/` before packaging. Production identity, reviewed migrations, TLS/secrets, backups/restore, retention, monitoring, independent security/load and physical-device review remain deployment gates as applicable.
+
+**Publication pending authentication:** planned personal owner `SamDivin`, Public `trilingualui`, no organizations. No historical Git graph, remote, PR or Issue was created. Any eventual reconstructed history must remain disclosed as retrospective.
