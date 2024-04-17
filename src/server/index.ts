@@ -7,3 +7,7 @@ host.use("/apps/trilingualui", service.app);
 const server = host.listen(Number(process.env.PORT ?? 4028), "0.0.0.0", () =>
   console.log("trilingualui listening"),
 );
+process.once("SIGTERM", () => {
+  server.close();
+  void service.dispose();
+});
