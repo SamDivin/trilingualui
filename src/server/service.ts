@@ -13,3 +13,18 @@ export async function createService() {
   app.use((req, res, next) => {
     let hashes: string[] = [];
     const locale = req.path.split("/")[1],
+      file = path.join(
+        root,
+        ["en", "rw", "fr"].includes(locale) ? locale : "",
+        "index.html",
+      );
+    if (fs.existsSync(file))
+      hashes = [
+        ...fs
+          .readFileSync(file, "utf8")
+          .matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g),
+      ]
+        .filter((m) => m[1])
+        .map(
+          (m) =>
+            "'sha256-" +
