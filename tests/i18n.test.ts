@@ -44,3 +44,19 @@ it("dates explicitly format in Kigali independently of process timezone", () => 
   for (const l of ["en", "fr"] as const)
     expect(date("2024-04-19T23:30:00Z", l)).toBe(
       new Intl.DateTimeFormat(intlLocales[l], {
+        dateStyle: "long",
+        timeZone: "Africa/Kigali",
+      }).format(new Date("2024-04-20T01:30:00+02:00")),
+    );
+  expect(date("2024-04-19T23:30:00Z","rw")).toBe("2024 Mata 20");
+  expect(date("2024-12-31T23:30:00Z","rw")).toBe("2025 Mutarama 1");
+  expect(date("2024-04-19T23:30:00Z", "en")).toContain("20");
+});
+it("all illustrative movement labels/statuses exist in every locale", () => {
+  for (const l of locales)
+    for (const r of records) {
+      expect(dictionaries[l][r.kind]).toBeTruthy();
+      expect(dictionaries[l][r.status]).toBeTruthy();
+      expect(Number.isSafeInteger(r.amount)).toBe(true);
+    }
+});
