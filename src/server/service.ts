@@ -28,3 +28,18 @@ export async function createService() {
         .map(
           (m) =>
             "'sha256-" +
+            crypto.createHash("sha256").update(m[1]).digest("base64") +
+            "'",
+        );
+    res.set(
+      "Content-Security-Policy",
+      `default-src 'self';script-src 'self' ${hashes.join(" ")};style-src 'self' 'unsafe-inline';img-src 'self' data:;font-src 'self';connect-src 'self';frame-ancestors 'self';object-src 'none';base-uri 'self'`,
+    );
+    res.set("X-Content-Type-Options", "nosniff");
+    next();
+  });
+  app.get("/api/health", (_req, res) =>
+    res.json({
+      service: "trilingualui",
+      framework: "Next.js App Router + Tailwind CSS",
+      locales: ["en", "rw", "fr"],
