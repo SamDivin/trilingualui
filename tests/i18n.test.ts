@@ -29,3 +29,18 @@ it("locale currency uses Intl for EN/FR and deterministic Kinyarwanda zero-decim
   for (const l of ["en", "fr"] as const)
     for (const v of [0n, 1234567n, 9007199254740993n])
       expect(currency(v, l)).toBe(
+        new Intl.NumberFormat(intlLocales[l], {
+          style: "currency",
+          currency: "RWF",
+          maximumFractionDigits: 0,
+        }).format(v),
+      );
+  expect(currency(0n,"rw")).toBe("RF\u00a00");
+  expect(currency(1234567n,"rw")).toBe("RF\u00a01.234.567");
+  expect(currency(9007199254740993n,"rw")).toBe("RF\u00a09.007.199.254.740.993");
+  expect(currency(1234567, "fr")).not.toBe(currency(1234567, "en"));
+});
+it("dates explicitly format in Kigali independently of process timezone", () => {
+  for (const l of ["en", "fr"] as const)
+    expect(date("2024-04-19T23:30:00Z", l)).toBe(
+      new Intl.DateTimeFormat(intlLocales[l], {
