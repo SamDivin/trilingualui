@@ -244,3 +244,85 @@ const fr: Dictionary = {
   settingsTitle: "Les mots, les chiffres et l’appartenance.",
   settingsCopy:
     "Choisissez une langue pour retrouver la même interface, les libellés traduits et un formatage adapté.",
+  numberExample: "Exemple de montant",
+  dateExample: "Exemple de date",
+  close: "Retour à la vue d’ensemble",
+  receipt: "Plan local / pas un reçu de paiement",
+};
+export const dictionaries: Record<Locale, Dictionary> = { en, rw, fr };
+export function isLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value);
+}
+export function currency(value: bigint | number, locale: Locale) {
+  if (locale === "rw")
+    return (
+      (value < 0 ? "−" : "") +
+      "RF\u00a0" +
+      new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 }).format(
+        value < 0 ? -value : value,
+      )
+    );
+  return new Intl.NumberFormat(intlLocales[locale], {
+    style: "currency",
+    currency: "RWF",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+export function date(value: string, locale: Locale) {
+  if (locale === "rw") {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      timeZone: "Africa/Kigali",
+    }).formatToParts(new Date(value));
+    const get = (type: string) => parts.find((p) => p.type === type)!.value;
+    return (
+      get("year") +
+      " " +
+      [
+        "Mutarama",
+        "Gashyantare",
+        "Werurwe",
+        "Mata",
+        "Gicurasi",
+        "Kamena",
+        "Nyakanga",
+        "Kanama",
+        "Nzeri",
+        "Ukwakira",
+        "Ugushyingo",
+        "Ukuboza",
+      ][Number(get("month")) - 1] +
+      " " +
+      Number(get("day"))
+    );
+  }
+  return new Intl.DateTimeFormat(intlLocales[locale], {
+    dateStyle: "long",
+    timeZone: "Africa/Kigali",
+  }).format(new Date(value));
+}
+export const records = [
+  {
+    id: "r1",
+    kind: "contribution",
+    status: "confirmed",
+    amount: 25000,
+    date: "2024-04-08T10:00:00Z",
+  },
+  {
+    id: "r2",
+    kind: "contribution",
+    status: "confirmed",
+    amount: 20000,
+    date: "2024-04-01T10:00:00Z",
+  },
+  {
+    id: "r3",
+    kind: "payout",
+    status: "pending",
+    amount: 10000,
+    date: "2024-03-25T10:00:00Z",
+  },
+] as const;
