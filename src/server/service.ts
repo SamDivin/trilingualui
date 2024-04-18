@@ -43,3 +43,18 @@ export async function createService() {
       service: "trilingualui",
       framework: "Next.js App Router + Tailwind CSS",
       locales: ["en", "rw", "fr"],
+    }),
+  );
+  app.get("/:locale/", (req, res, next) => {
+    if (!["en", "rw", "fr"].includes(req.params.locale)) return next();
+    const file = path.join(root, req.params.locale, "index.html");
+    if (!fs.existsSync(file)) return next();
+    const html = fs
+      .readFileSync(file, "utf8")
+      .replace(/<html[^>]*>/, '<html lang="' + req.params.locale + '">');
+    res.type("html").send(html);
+  });
+  app.use(express.static(root));
+  app.use((_req, res) => res.status(404).send("Locale or page not found"));
+  return { app, dispose: async () => {} };
+}
