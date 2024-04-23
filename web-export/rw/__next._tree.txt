@@ -1,0 +1,4 @@
+:HL["/apps/trilingualui/_next/static/css/7df3862674d4be6b.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"rw","s":["_not-found","_global-error"]},"h":65632,"c":"$Q2"}]]
+0:{"b":"3YNIxE1QHyEO0lA_gNvms","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
