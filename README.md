@@ -1,5 +1,7 @@
 # TriLingualUI
 
+> **Current repository status:** Public personal repository [SamDivin/trilingualui](https://github.com/SamDivin/trilingualui). [Publication and timeline provenance](docs/PUBLICATION.md). Earlier pending-publication notes below are retained local-handover snapshots, superseded by this record.
+
 **A multilingual interface that treats language as a first-class product constraint.**
 
 Next.js · TypeScript · Tailwind CSS  
@@ -66,4 +68,4 @@ This is an interface engineering project with illustrative records—not a savin
 
 Part of my systems-engineering portfolio, built around the Engineering Progression curriculum. The 2024-04 label is a retrospective curriculum position, not a claim of contemporaneous development. [History provenance](docs/HISTORY_PROVENANCE.md).
 
-**Repository status:** verified local implementation; planned public repository under personal account `SamDivin`. Remote publication is pending authentication. No CI success badge, user adoption, production uptime or external-provider certification is claimed. Deployment gates and unexecuted checks are documented in the linked operations guide.
+**Repository status:** verified local implementation; planned public repository under personal account `SamDivin`. Published under the personal account; see [publication record](docs/PUBLICATION.md). No CI success badge, user adoption, production uptime or external-provider certification is claimed. Deployment gates and unexecuted checks are documented in the linked operations guide.
